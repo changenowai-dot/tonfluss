@@ -76,24 +76,15 @@ section{padding:100px 0}
 .stat{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card);text-align:center}
 .stat b{display:block;font:800 34px Sora}.stat span{color:var(--mut);font-size:14px}
 /* Stimmen */
-.filters{display:flex;gap:10px;justify-content:center;margin-bottom:30px;flex-wrap:wrap}
-.filters button{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:9px 18px;border-radius:99px;font:500 14.5px Inter;cursor:pointer}
-.filters button.on{background:var(--grad);color:#06121f;border-color:transparent}
-.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-.voice{position:relative;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card);transition:border-color .2s,transform .2s;overflow:hidden}
-.voice:hover{border-color:rgba(34,211,238,.45);transform:translateY(-3px)}
-.voice.playing{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1),0 20px 60px -20px rgba(34,211,238,.5)}
-.vtop{display:flex;align-items:center;gap:14px}
-.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--grad);color:#06121f;cursor:pointer;display:grid;place-items:center;transition:transform .15s}
-.play:hover{transform:scale(1.07)}.play svg{width:20px;height:20px}
-.vname{font:700 18px Sora}.vlabel{color:var(--mut);font-size:13.5px}
-.lang{margin-left:auto;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mut)}
-.vtext{color:#c4d1ea;font-size:14.5px;font-style:italic;margin-top:14px;line-height:1.55}
-.vbars{display:flex;gap:3px;align-items:flex-end;height:28px;margin-top:14px}
-.vbars i{flex:1;background:rgba(255,255,255,.12);border-radius:3px;height:20%;transition:height .12s}
-.voice.playing .vbars i{background:var(--grad)}
-.vprog{height:3px;background:rgba(255,255,255,.07);border-radius:3px;margin-top:10px;overflow:hidden}.vprog i{display:block;height:100%;width:0;background:var(--a1)}
-.more{text-align:center;color:var(--mut);margin-top:26px}
+.voice-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(20px,4vw,48px);max-width:900px;margin:auto}
+.voice-group h3{margin:0 0 12px;font:600 19px Sora}
+.voice-list{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.voice{width:100%;display:flex;align-items:center;gap:14px;padding:14px 20px;border:0;background:transparent;color:inherit;text-align:left;font:600 16px Inter,sans-serif;cursor:pointer}
+.voice + .voice{border-top:1px solid var(--line)}
+.voice:hover,.voice[aria-pressed=true]{background:rgba(34,211,238,.08)}
+.voice:focus-visible{outline:2px solid var(--a1);outline-offset:-3px}
+.voice .icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#06121f}
+.voice .icon svg{width:16px;height:16px;fill:currentColor}
 /* Features */
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feat{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--card)}
@@ -160,9 +151,9 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
     <div class="wbody">
       <div class="wside"><div>Neues Voiceover</div><div>Stimmen</div><div class="on">Läufe</div><div>Werkzeuge</div><div>Hilfe</div></div>
       <div class="wmain">
-        <div class="job"><div class="t">Hörbuch „Die vergessene Insel“ <span>Erzähler Orion · 7 h 42 min</span></div><div class="bar"><i style="--from:38%;--to:64%"></i></div><span class="tag">Restzeit 3 h 10 min</span><span class="tag">0 Fehler</span><span class="tag">setzt nach Neustart fort</span></div>
-        <div class="job"><div class="t">YouTube-Doku Folge 12 <span>Mira · 24 min</span></div><div class="bar"><i style="--from:0%;--to:12%"></i></div><span class="tag">wartet in der Warteschlange</span></div>
-        <div class="job"><div class="t">Podcast-Intro (3 Sprecher) <span>Theo, Elisabet, Ryan · 2 min</span></div><div class="bar"><i style="--from:100%;--to:100%"></i></div><span class="tag">fertig · WAV + SRT + VTT</span></div>
+        <div class="job"><div class="t">Hörbuch „Die vergessene Insel“ <span>Jonas · 7 h 42 min</span></div><div class="bar"><i style="--from:38%;--to:64%"></i></div><span class="tag">Restzeit 3 h 10 min</span><span class="tag">0 Fehler</span><span class="tag">setzt nach Neustart fort</span></div>
+        <div class="job"><div class="t">YouTube-Doku Folge 12 <span>Martin · 24 min</span></div><div class="bar"><i style="--from:0%;--to:12%"></i></div><span class="tag">wartet in der Warteschlange</span></div>
+        <div class="job"><div class="t">Podcast-Intro (3 Sprecher) <span>Jonas, Elisabet, Ryan · 2 min</span></div><div class="bar"><i style="--from:100%;--to:100%"></i></div><span class="tag">fertig · WAV + SRT + VTT</span></div>
       </div>
     </div>
   </div>
@@ -176,10 +167,22 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
 </div></header>
 
 <section id="stimmen"><div class="wrap">
-  <div class="sh reveal"><div class="kicker">Hörproben</div><h2>Hör selbst, wie <span class="grad">TonFluss</span> klingt</h2><p>Jede Probe wurde komplett lokal mit TonFluss erzeugt – mit Emotionen wie Ruhe, Freude oder Staunen. Genau so klingt es bei dir.</p></div>
-  <div class="filters reveal"><button class="on" data-f="all">Alle</button><button data-f="de">Deutsch</button><button data-f="en">English</button><button data-f="kids">Kinderstimmen</button></div>
-  <div class="voices" id="voices"></div>
-  <p class="more">… und 288 weitere Stimmen in der App: Erzähler, Doku, Meditation, Hörspiel, Dialekte, Kinder, Großeltern.</p>
+  <div class="sh reveal"><div class="kicker">Hörproben</div><h2>Hör selbst, wie <span class="grad">TonFluss</span> klingt</h2><p>Acht Hörproben aus der Bibliothek mit 300 Stimmen.</p></div>
+  <div class="voice-groups">
+    <div class="voice-group"><h3>Deutsch</h3><div class="voice-list">
+      <button type="button" class="voice" data-src="audio/TonFluss_Buddha_Fest.mp3" aria-label="Martin anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Martin</span></button>
+      <button type="button" class="voice" data-src="audio/TonFluss_Elisabet.mp3" aria-label="Elisabet anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Elisabet</span></button>
+      <button type="button" class="voice" data-src="audio/TonFluss_Erzaehler_Orion.mp3" aria-label="Jonas anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Jonas</span></button>
+      <button type="button" class="voice" data-src="audio/TonFluss_Kleine_Lea.mp3" aria-label="Lea anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Lea</span></button>
+    </div></div>
+    <div class="voice-group"><h3>Englisch</h3><div class="voice-list">
+      <button type="button" class="voice" data-src="audio/TonFluss_Grandpa_Joe.mp3" aria-label="Joe anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Joe</span></button>
+      <button type="button" class="voice" data-src="audio/TonFluss_Ryan.mp3" aria-label="Ryan anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Ryan</span></button>
+      <button type="button" class="voice" data-src="audio/TonFluss_Little_Samuel.mp3" aria-label="Samuel anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Samuel</span></button>
+      <button type="button" class="voice" data-src="audio/TonFluss_Lily.mp3" aria-label="Lily anhören" aria-pressed="false"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Lily</span></button>
+    </div></div>
+  </div>
+  <p id="audio-status" role="status"></p>
 </div></section>
 
 <section id="funktionen"><div class="wrap">
@@ -255,33 +258,35 @@ footer h4{color:var(--ink);font:600 15px Inter;margin-bottom:10px}
 </div></footer>
 
 <script>
-const V=[
- {n:"Buddha Fest",l:"de",d:"Meditation: tief und ruhig",t:"Der Geist ist wie Wasser. Ist er aufgewühlt, siehst du nichts. Wird er still, erkennst du den Grund.",f:"Buddha_Fest"},
- {n:"Mira",l:"de",d:"Hörspiel: warm und tief",t:"Was er euch sagt, das tut. Ich habe es in meinem Herzen bewahrt, all die Jahre. Und heute sehe ich, was daraus geworden ist.",f:"Mira"},
- {n:"Theo",l:"de",d:"Erzähler: sanft und tief",t:"Die Nacht war still, nur das Feuer knisterte. Der alte Mann sah lange in die Flammen. Dann begann er zu erzählen.",f:"Theo"},
- {n:"Elisabet",l:"de",d:"Hörspiel: voller Freude",t:"Gesegnet bist du unter den Frauen! Als ich deine Stimme hörte, hüpfte das Kind vor Freude in meinem Leib.",f:"Elisabet"},
- {n:"Erzähler Orion",l:"de",d:"Doku: kosmisch und weit",t:"Über unseren Köpfen leuchten Milliarden von Sternen. Und jeder einzelne von ihnen erzählt eine Geschichte, älter als die Menschheit.",f:"Erzaehler_Orion"},
- {n:"Kleine Lea",l:"de",d:"Kinderstimme: Mädchen, 8",t:"Mama, Mama, schau mal! Da oben leuchtet ein Stern, viel heller als alle anderen! Ob der uns den Weg zeigt?",f:"Kleine_Lea",k:1},
- {n:"Grandpa Joe",l:"en",d:"English: warm grandfather",t:"Come here, kiddo, let me tell you a story. Did I ever tell you about the night the lighthouse went dark? Oh, what a night that was!",f:"Grandpa_Joe"},
- {n:"Ryan",l:"en",d:"English: YouTube host",t:"Okay guys, this is honestly crazy. What if I told you there is a city under the ocean? Stick around, because it gets even better.",f:"Ryan"},
- {n:"Little Samuel",l:"en",d:"Child voice: boy, 9",t:"Grandpa, why is the sky so dark at night? Can we stay up and count the stars together?",f:"Little_Samuel",k:1},
- {n:"Little Leah",l:"en",d:"Child voice: girl, 8",t:"Look, look! The puppy is following us home! Can we keep him, please? I promise I will take care of him.",f:"Little_Leah",k:1},
- {n:"Lily",l:"en",d:"Child voice: young girl",t:"Do you think the moon gets lonely up there? Maybe we should wave to it, so it knows we are here.",f:"Lily",k:1},
- {n:"Young Anne",l:"en",d:"Child voice: girl, 14",t:"Dear diary, today something strange happened. There was a letter under my door, and nobody knows who wrote it.",f:"Young_Anne",k:1}];
-const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
-const box=document.getElementById('voices');
-box.innerHTML=V.map((v,i)=>`<div class="voice reveal" data-l="${v.l}" data-k="${v.k?'kids':''}"><div class="vtop"><button class="play" data-i="${i}" aria-label="${v.n} anhören">${PLAY}</button><div><div class="vname">${v.n}</div><div class="vlabel">${v.d}</div></div><span class="lang">${v.l.toUpperCase()}</span></div><div class="vtext">„${v.t}“</div><div class="vbars">${'<i></i>'.repeat(32)}</div><div class="vprog"><i></i></div></div>`).join('');
-const audio=new Audio();let cur=-1,ctx,an,src,raf;
-function stopUI(){document.querySelectorAll('.voice').forEach(c=>{c.classList.remove('playing');c.querySelector('.play').innerHTML=PLAY;c.querySelectorAll('.vbars i').forEach(b=>b.style.height='20%')});cancelAnimationFrame(raf)}
-function vis(card){const bars=card.querySelectorAll('.vbars i'),d=new Uint8Array(an.frequencyBinCount),pr=card.querySelector('.vprog i');(function f(){an.getByteFrequencyData(d);bars.forEach((b,i)=>b.style.height=(15+d[i*2]/255*85)+'%');pr.style.width=(audio.currentTime/(audio.duration||1)*100)+'%';raf=requestAnimationFrame(f)})()}
-box.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const i=+b.dataset.i,card=b.closest('.voice');
- if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=128;src=ctx.createMediaElementSource(audio);src.connect(an);an.connect(ctx.destination)}catch(_){}}
- if(ctx&&ctx.state==='suspended')ctx.resume();
- if(cur===i&&!audio.paused){audio.pause();stopUI();return}
- stopUI();if(cur!==i){audio.src='audio/TonFluss_'+V[i].f+'.mp3';cur=i}
- audio.play();card.classList.add('playing');b.innerHTML=PAUSE;if(an)vis(card);WAVE.boost=1});
-audio.addEventListener('ended',stopUI);
-document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.voice').forEach(c=>c.style.display=(f==='all'||c.dataset.l===f||c.dataset.k===f)?'':'none')});
+const preview = new Audio();
+const statusLine = document.getElementById('audio-status');
+let selectedVoice;
+function updateVoiceButtons() {
+  for (const button of document.querySelectorAll('.voice')) {
+    const playing = button === selectedVoice && !preview.paused && !preview.ended;
+    button.setAttribute('aria-pressed', String(playing));
+    button.querySelector('path').setAttribute('d', playing ? 'M6 5h4v14H6zm8 0h4v14h-4z' : 'M8 5v14l11-7z');
+  }
+}
+document.querySelector('.voice-groups').addEventListener('click', async event => {
+  const button = event.target.closest('.voice');
+  if (!button) return;
+  statusLine.textContent = '';
+  if (button === selectedVoice && !preview.paused) {
+    preview.pause();
+    return;
+  }
+  if (button !== selectedVoice) {
+    selectedVoice = button;
+    preview.src = button.dataset.src;
+  }
+  try {
+    await preview.play();
+  } catch (error) {
+    if (error.name !== 'AbortError') statusLine.textContent = 'Die Hörprobe konnte nicht geladen werden. Bitte versuche es erneut.';
+  }
+});
+for (const event of ['playing','pause','ended','error']) preview.addEventListener(event, updateVoiceButtons);
 // Hero-Wellenform
 const WAVE={boost:0};(function(){const c=document.getElementById('wave'),g=c.getContext('2d');let t=0;
 function size(){c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio}size();addEventListener('resize',size);
